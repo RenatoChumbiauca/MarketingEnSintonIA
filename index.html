@@ -520,26 +520,41 @@
     }
 
     .dial {
-      background: #0a2743;
+      background: #56d7d5;
     }
 
     .dial-banner {
+      position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 64px;
       padding: 62px max(7%, calc((100% - 1300px) / 2));
-      color: #ffffff;
+      color: #06162b;
       text-decoration: none;
-      background:
-        linear-gradient(
-          90deg,
-          #0a2743 0%,
-          rgba(10, 39, 67, 0.9) 42%,
-          rgba(10, 39, 67, 0.12) 100%
-        ),
-        url('hero-sintonia.png') center 52% / cover no-repeat,
-        #0a2743;
+    }
+
+    /* Arcos del logo, ampliados como gráfica de fondo. */
+    .dial-arcos {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      height: 210%;
+      width: auto;
+      transform: translateY(-50%);
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 30;
+      stroke-linecap: round;
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .dial-logo,
+    .dial-texto,
+    .dial-boton {
+      position: relative;
     }
 
     .dial-logo {
@@ -556,7 +571,7 @@
     }
 
     .dial-texto p {
-      color: #d9eef2;
+      color: #06162b;
       font-size: 20px;
       line-height: 1.55;
     }
@@ -565,8 +580,8 @@
       display: inline-block;
       padding: 22px 40px;
       border-radius: 6px;
-      background: #ff7b72;
-      color: #06162b;
+      background: #06162b;
+      color: #ffffff;
       font-size: 17px;
       font-weight: 700;
       text-align: center;
@@ -576,6 +591,7 @@
 
     .dial-banner:hover .dial-boton {
       background: #ffffff;
+      color: #06162b;
     }
 
     .dial a:focus-visible,
@@ -2309,6 +2325,11 @@
         padding-top: 130px;
       }
 
+      .dial-arcos {
+        right: -210px;
+        height: 125%;
+      }
+
       .dial-banner {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -2487,8 +2508,13 @@
       data-dial="banner"
     >
 
+      <svg class="dial-arcos" viewBox="0 0 520 420" aria-hidden="true">
+        <path d="M245 20 A275 275 0 0 1 245 400"/>
+        <path d="M345 -35 A355 355 0 0 1 345 455"/>
+      </svg>
+
       <img
-        src="logo-dial.png"
+        src="logo-dial-oscuro.png"
         alt="Dial de Cursos"
         class="dial-logo"
         width="480"
