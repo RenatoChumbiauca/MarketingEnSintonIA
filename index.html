@@ -464,6 +464,182 @@
     }
 
 
+
+    /* ========================================
+       DIAL DE CURSOS
+    ======================================== */
+
+    .nav-cursos {
+      padding: 10px 18px;
+      border: 1px solid #56d7d5;
+      border-radius: 6px;
+    }
+
+    .navbar nav .nav-cursos {
+      color: #56d7d5;
+    }
+
+    .navbar nav .nav-cursos:hover {
+      background: #56d7d5;
+      color: #06162b;
+    }
+
+    .menu-boton {
+      display: none;
+      width: 46px;
+      height: 46px;
+      padding: 13px 10px;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .menu-boton span {
+      display: block;
+      height: 2px;
+      margin-bottom: 7px;
+      border-radius: 2px;
+      background: #ffffff;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .menu-boton span:last-child {
+      margin-bottom: 0;
+    }
+
+    .menu-boton[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    .menu-boton[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-boton[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+
+    .dial-banner {
+      --margen: max(7%, calc((100% - 1300px) / 2));
+      --logo: min(25vw, 380px);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: space-between;
+      align-items: start;
+      gap: 26px 28px;
+      padding: 62px var(--margen) 122px;
+      background: linear-gradient(180deg, #0f4552 0%, #0a2f40 100%);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    /* Escala de radio: la aguja se detiene bajo el botón. */
+    .dial-escala {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      color: #8fd8cb;
+      opacity: 0.5;
+    }
+
+    .dial-aguja {
+      position: absolute;
+      right: calc(var(--margen) + 128px);
+      bottom: 0;
+      width: 4px;
+      height: 84px;
+      border-radius: 4px 4px 0 0;
+      background: #ff7b72;
+    }
+
+    .dial-aguja::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ff7b72;
+    }
+
+    .dial-aguja.sintonizar {
+      animation: sintonizar 1.5s cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+
+    @keyframes sintonizar {
+      from {
+        transform: translateX(-46vw);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dial-aguja.sintonizar {
+        animation: none;
+      }
+    }
+
+    /* Título y logo van renglón con renglón: "Sintoniza lo que" se apoya
+       en la línea de "DIAL de" y "quieres aprender" en la de "Cursos".
+       Las proporciones salen de medir logo-dial.png (720 x 280). */
+    .dial-logo {
+      display: block;
+      width: var(--logo);
+      height: auto;
+    }
+
+    .dial h2 {
+      margin-top: calc(var(--logo) * 0.0172);
+      font-size: calc(var(--logo) * 0.175);
+      line-height: calc(var(--logo) * 0.186);
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .dial-banner p {
+      grid-column: 2;
+      margin-top: -10px;
+      color: #d9eef2;
+      font-size: calc(var(--logo) * 0.0605);
+      white-space: nowrap;
+      line-height: 1.45;
+    }
+
+    .dial-boton {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      grid-row: 1;
+      grid-column: 3;
+      min-width: 260px;
+      height: calc(var(--logo) * 0.325);
+      margin-top: calc(var(--logo) * 0.036);
+      padding: 0 20px;
+      border-radius: 8px;
+      background: #56d7d5;
+      color: #06162b;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.25s ease;
+    }
+
+    .dial-banner:hover .dial-boton {
+      background: #ffffff;
+    }
+
+    .dial a:focus-visible,
+    .navbar a:focus-visible,
+    .menu-boton:focus-visible {
+      outline: 3px solid #ff7b72;
+      outline-offset: 4px;
+    }
+
     /* ========================================
        SOBRE MÍ
     ======================================== */
@@ -2112,6 +2288,130 @@
 
     }
 
+
+    /* ========================================
+       MENÚ PLEGABLE Y DIAL EN PANTALLAS CHICAS
+    ======================================== */
+
+    @media (max-width: 1240px) {
+
+      .dial-banner {
+        --logo: min(33vw, 380px);
+        grid-template-columns: auto 1fr;
+        justify-content: stretch;
+        gap: 24px 5%;
+        padding-top: 54px;
+      }
+
+      .dial-boton {
+        grid-row: 3;
+        grid-column: 1 / -1;
+        width: 100%;
+        height: 84px;
+        margin-top: 8px;
+      }
+
+      .dial-aguja {
+        right: calc(50% - 2px);
+      }
+
+    }
+
+    @media (max-width: 1100px) {
+
+      .dial-banner {
+        --margen: 5%;
+      }
+
+    }
+
+    @media (max-width: 980px) {
+
+      [id] {
+        scroll-margin-top: 80px;
+      }
+
+      .navbar-inner,
+      .navbar.scrolled .navbar-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0;
+      }
+
+      .menu-boton {
+        display: block;
+      }
+
+      .navbar nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 12px 0 14px;
+        overflow: visible;
+      }
+
+      .navbar.menu-abierto nav {
+        display: flex;
+      }
+
+      .navbar.menu-abierto {
+        max-height: 100vh;
+        overflow-y: auto;
+        background: #06162b;
+        border-bottom-color: rgba(86, 215, 213, 0.16);
+      }
+
+      .navbar nav a {
+        padding: 13px 0;
+        font-size: 17px;
+      }
+
+      .navbar nav .nav-cursos {
+        margin-top: 12px;
+        padding: 14px 18px;
+        text-align: center;
+      }
+
+    }
+
+    @media (max-width: 760px) {
+
+      .hero {
+        padding-top: 130px;
+      }
+
+      .dial-banner {
+        --margen: 6%;
+        --logo: min(82vw, 330px);
+        grid-template-columns: 100%;
+        gap: 18px;
+        padding-top: 52px;
+      }
+
+      /* En celular, el título ocupa el mismo ancho que el logo. */
+      .dial h2 {
+        margin-top: 8px;
+        font-size: calc(var(--logo) * 0.1225);
+        line-height: 1.16;
+      }
+
+      .dial-banner p {
+        grid-column: 1;
+        margin-top: 0;
+        font-size: 19px;
+        white-space: normal;
+        text-wrap: balance;
+      }
+
+      .dial-boton {
+        grid-row: auto;
+      }
+
+    }
+
   </style>
 
 </head>
@@ -2143,7 +2443,18 @@
       </a>
 
 
-      <nav>
+      <button
+        class="menu-boton"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+      >
+        <span></span><span></span><span></span>
+      </button>
+
+
+      <nav id="menu-principal">
 
         <a href="#sobre-mi">
           Sobre mí
@@ -2171,6 +2482,14 @@
 
         <a href="#contacto">
           Contacto
+        </a>
+
+        <a
+          href="https://cursos.marketingensintonia.com/"
+          class="nav-cursos"
+          data-dial="menu"
+        >
+          Cursos sin costo
         </a>
 
       </nav>
@@ -2224,10 +2543,11 @@
         </a>
 
         <a
-          href="#newsletter"
+          href="https://cursos.marketingensintonia.com/"
           class="boton boton-secundario"
+          data-dial="portada"
         >
-          Marketing en SintonIA
+          Explorar cursos sin costo
         </a>
 
       </div>
@@ -2238,6 +2558,58 @@
       </p>
 
     </div>
+
+  </section>
+
+
+  <!-- ========================================
+       DIAL DE CURSOS
+  ======================================== -->
+
+  <section class="dial" id="cursos">
+
+    <a
+      href="https://cursos.marketingensintonia.com/"
+      class="dial-banner"
+      data-dial="banner"
+    >
+
+      <img
+        src="logo-dial.png"
+        alt="Dial de Cursos"
+        class="dial-logo"
+        width="720"
+        height="280"
+      >
+
+      <h2>
+        Sintoniza lo que<br>
+        quieres aprender
+      </h2>
+
+      <p>
+        Cursos de marketing, IA y sostenibilidad, sin costo.
+      </p>
+
+      <span class="dial-boton">
+        Explorar cursos
+      </span>
+
+      <svg class="dial-escala" aria-hidden="true">
+        <defs>
+          <pattern id="marcas" width="120" height="60" patternUnits="userSpaceOnUse">
+            <path
+              fill="currentColor"
+              d="M0 8h3v52H0zM12 40h2v20h-2zM24 40h2v20h-2zM36 40h2v20h-2zM48 40h2v20h-2zM60 26h2v34h-2zM72 40h2v20h-2zM84 40h2v20h-2zM96 40h2v20h-2zM108 40h2v20h-2z"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="60" fill="url(#marcas)"/>
+      </svg>
+
+      <span class="dial-aguja" aria-hidden="true"></span>
+
+    </a>
 
   </section>
 
@@ -3326,6 +3698,13 @@
             Contacto
           </a>
 
+          <a
+            href="https://cursos.marketingensintonia.com/"
+            data-dial="pie"
+          >
+            Dial de Cursos
+          </a>
+
         </nav>
 
       </div>
@@ -3384,6 +3763,79 @@
         passive: true
       }
     );
+
+  </script>
+
+
+  <!-- ========================================
+       MENÚ PLEGABLE Y DIAL DE CURSOS
+  ======================================== -->
+
+  <script>
+
+    const menuBoton =
+      document.querySelector('.menu-boton');
+
+    function alternarMenu(abrir) {
+
+      navbar.classList.toggle('menu-abierto', abrir);
+
+      menuBoton.setAttribute('aria-expanded', String(abrir));
+
+      menuBoton.setAttribute(
+        'aria-label',
+        abrir ? 'Cerrar menú' : 'Abrir menú'
+      );
+
+    }
+
+    menuBoton.addEventListener('click', () => {
+      alternarMenu(!navbar.classList.contains('menu-abierto'));
+    });
+
+    document.querySelectorAll('.navbar nav a').forEach(enlace => {
+      enlace.addEventListener('click', () => alternarMenu(false));
+    });
+
+    document.addEventListener('keydown', evento => {
+      if (evento.key === 'Escape') alternarMenu(false);
+    });
+
+
+    /* La aguja recorre la escala una vez, cuando el banner aparece. */
+
+    const aguja =
+      document.querySelector('.dial-aguja');
+
+    if ('IntersectionObserver' in window) {
+
+      const vigia = new IntersectionObserver(entradas => {
+
+        if (!entradas[0].isIntersecting) return;
+
+        aguja.classList.add('sintonizar');
+        vigia.disconnect();
+
+      }, { threshold: 1 });
+
+      vigia.observe(document.querySelector('.dial-boton'));
+
+    }
+
+
+    /* Clics hacia el Dial, por ubicación, en Google Analytics. */
+
+    function medirDial(ubicacion) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'clic_dial', { ubicacion: ubicacion });
+      }
+    }
+
+    document.querySelectorAll('[data-dial]').forEach(enlace => {
+      enlace.addEventListener('click', () => {
+        medirDial(enlace.dataset.dial);
+      });
+    });
 
   </script>
 
