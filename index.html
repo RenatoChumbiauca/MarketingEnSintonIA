@@ -521,13 +521,14 @@
 
     .dial-banner {
       --margen: max(7%, calc((100% - 1300px) / 2));
+      --letra: clamp(36px, 3vw, 46px);
       position: relative;
       overflow: hidden;
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 64px;
-      padding: 58px var(--margen) 118px;
+      gap: clamp(36px, 3.4vw, 60px);
+      padding: 64px var(--margen) 124px;
       background: linear-gradient(180deg, #0f4552 0%, #0a2f40 100%);
       color: #ffffff;
       text-decoration: none;
@@ -546,7 +547,7 @@
 
     .dial-aguja {
       position: absolute;
-      right: calc(var(--margen) + 102px);
+      right: calc(var(--margen) + 128px);
       bottom: 0;
       width: 4px;
       height: 84px;
@@ -581,33 +582,36 @@
       }
     }
 
+    /* El logo crece con el título: sus letras empiezan y terminan
+       a la misma altura que el bloque de texto. */
     .dial-logo {
       display: block;
-      width: 270px;
+      width: calc(var(--letra) * 8.93);
       height: auto;
     }
 
     .dial h2 {
-      font-size: clamp(30px, 3vw, 44px);
-      text-wrap: balance;
+      max-width: 9em;
+      font-size: var(--letra);
       line-height: 1.18;
-      margin-bottom: 12px;
+      margin-bottom: 0.28em;
     }
 
     .dial-texto p {
       color: #d9eef2;
-      font-size: 20px;
+      font-size: calc(var(--letra) * 0.463);
       line-height: 1.55;
     }
 
     .dial-boton {
       display: inline-block;
-      min-width: 208px;
-      padding: 22px 40px;
+      min-width: 260px;
+      padding: 27px 36px;
       border-radius: 6px;
       background: #ff7b72;
       color: #06162b;
-      font-size: 17px;
+      font-size: 22px;
+      line-height: 1.2;
       font-weight: 700;
       text-align: center;
       white-space: nowrap;
@@ -2278,16 +2282,29 @@
        MENÚ PLEGABLE Y DIAL EN PANTALLAS CHICAS
     ======================================== */
 
+    @media (max-width: 1240px) {
+
+      .dial-banner {
+        --letra: clamp(31px, 4vw, 44px);
+        grid-template-columns: auto 1fr;
+        gap: 36px 5%;
+        padding-top: 54px;
+      }
+
+      .dial-boton {
+        grid-column: 1 / -1;
+      }
+
+      .dial-aguja {
+        right: calc(50% - 2px);
+      }
+
+    }
+
     @media (max-width: 1100px) {
 
       .dial-banner {
         --margen: 5%;
-        gap: 36px;
-        padding-top: 50px;
-      }
-
-      .dial-logo {
-        width: 170px;
       }
 
     }
@@ -2357,16 +2374,12 @@
         padding-top: 52px;
       }
 
-      .dial-aguja {
-        right: calc(50% - 2px);
-      }
-
       .dial-logo {
-        width: 220px;
+        width: min(100%, 290px);
       }
 
-      .dial-boton {
-        display: block;
+      .dial-texto p {
+        font-size: 19px;
       }
 
     }
