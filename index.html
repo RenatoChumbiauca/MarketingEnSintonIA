@@ -519,27 +519,66 @@
       transform: translateY(-9px) rotate(-45deg);
     }
 
-    .dial {
-      background: #0a2743;
-    }
-
     .dial-banner {
+      --margen: max(7%, calc((100% - 1300px) / 2));
+      position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
       gap: 64px;
-      padding: 62px max(7%, calc((100% - 1300px) / 2));
+      padding: 58px var(--margen) 118px;
+      background: linear-gradient(180deg, #0f4552 0%, #0a2f40 100%);
       color: #ffffff;
       text-decoration: none;
-      background:
-        linear-gradient(
-          90deg,
-          #0a2743 0%,
-          rgba(10, 39, 67, 0.9) 42%,
-          rgba(10, 39, 67, 0.12) 100%
-        ),
-        url('hero-sintonia.png') center 52% / cover no-repeat,
-        #0a2743;
+    }
+
+    /* Escala de radio: la aguja se detiene bajo el botón. */
+    .dial-escala {
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 60px;
+      color: #8fd8cb;
+      opacity: 0.5;
+    }
+
+    .dial-aguja {
+      position: absolute;
+      right: calc(var(--margen) + 102px);
+      bottom: 0;
+      width: 4px;
+      height: 84px;
+      border-radius: 4px 4px 0 0;
+      background: #ff7b72;
+    }
+
+    .dial-aguja::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ff7b72;
+    }
+
+    .dial-aguja.sintonizar {
+      animation: sintonizar 1.5s cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+
+    @keyframes sintonizar {
+      from {
+        transform: translateX(-46vw);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dial-aguja.sintonizar {
+        animation: none;
+      }
     }
 
     .dial-logo {
@@ -563,6 +602,7 @@
 
     .dial-boton {
       display: inline-block;
+      min-width: 208px;
       padding: 22px 40px;
       border-radius: 6px;
       background: #ff7b72;
@@ -2241,8 +2281,9 @@
     @media (max-width: 1100px) {
 
       .dial-banner {
+        --margen: 5%;
         gap: 36px;
-        padding: 50px 5%;
+        padding-top: 50px;
       }
 
       .dial-logo {
@@ -2310,9 +2351,14 @@
       }
 
       .dial-banner {
+        --margen: 6%;
         grid-template-columns: 1fr;
         gap: 28px;
-        padding: 52px 6%;
+        padding-top: 52px;
+      }
+
+      .dial-aguja {
+        right: calc(50% - 2px);
       }
 
       .dial-logo {
@@ -2510,6 +2556,20 @@
       <span class="dial-boton">
         Explorar cursos
       </span>
+
+      <svg class="dial-escala" aria-hidden="true">
+        <defs>
+          <pattern id="marcas" width="120" height="60" patternUnits="userSpaceOnUse">
+            <path
+              fill="currentColor"
+              d="M0 8h3v52H0zM12 40h2v20h-2zM24 40h2v20h-2zM36 40h2v20h-2zM48 40h2v20h-2zM60 26h2v34h-2zM72 40h2v20h-2zM84 40h2v20h-2zM96 40h2v20h-2zM108 40h2v20h-2z"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="60" fill="url(#marcas)"/>
+      </svg>
+
+      <span class="dial-aguja" aria-hidden="true"></span>
 
     </a>
 
@@ -3702,6 +3762,27 @@
     document.addEventListener('keydown', evento => {
       if (evento.key === 'Escape') alternarMenu(false);
     });
+
+
+    /* La aguja recorre la escala una vez, cuando el banner aparece. */
+
+    const aguja =
+      document.querySelector('.dial-aguja');
+
+    if ('IntersectionObserver' in window) {
+
+      const vigia = new IntersectionObserver(entradas => {
+
+        if (!entradas[0].isIntersecting) return;
+
+        aguja.classList.add('sintonizar');
+        vigia.disconnect();
+
+      }, { threshold: 1 });
+
+      vigia.observe(document.querySelector('.dial-boton'));
+
+    }
 
 
     /* Clics hacia el Dial, por ubicación, en Google Analytics. */
