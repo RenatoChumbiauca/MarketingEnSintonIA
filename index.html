@@ -520,53 +520,50 @@
     }
 
     .dial {
-      background: #f4f8fa;
-      padding: 60px 7% 0;
+      background: #0a2743;
     }
 
     .dial-banner {
-      max-width: 1300px;
-      margin: 0 auto;
       display: grid;
       grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: 52px;
-      padding: 50px 56px;
-      border-radius: 18px;
+      gap: 64px;
+      padding: 62px max(7%, calc((100% - 1300px) / 2));
       color: #ffffff;
       text-decoration: none;
       background:
         linear-gradient(
           90deg,
-          #06162b 0%,
-          rgba(6, 22, 43, 0.94) 45%,
-          rgba(6, 22, 43, 0.35) 100%
+          #0a2743 0%,
+          rgba(10, 39, 67, 0.9) 42%,
+          rgba(10, 39, 67, 0.12) 100%
         ),
-        url('hero-sintonia.png') right center / cover no-repeat,
-        #06162b;
+        url('hero-sintonia.png') center 52% / cover no-repeat,
+        #0a2743;
     }
 
     .dial-logo {
       display: block;
-      width: 220px;
+      width: 270px;
       height: auto;
     }
 
     .dial h2 {
-      font-size: clamp(28px, 2.6vw, 38px);
+      font-size: clamp(30px, 3vw, 44px);
+      text-wrap: balance;
       line-height: 1.18;
       margin-bottom: 12px;
     }
 
     .dial-texto p {
       color: #d9eef2;
-      font-size: 18px;
+      font-size: 20px;
       line-height: 1.55;
     }
 
     .dial-boton {
       display: inline-block;
-      padding: 19px 34px;
+      padding: 22px 40px;
       border-radius: 6px;
       background: #ff7b72;
       color: #06162b;
@@ -2243,14 +2240,9 @@
 
     @media (max-width: 1100px) {
 
-      .dial {
-        padding-left: 5%;
-        padding-right: 5%;
-      }
-
       .dial-banner {
-        gap: 34px;
-        padding: 42px 38px;
+        gap: 36px;
+        padding: 50px 5%;
       }
 
       .dial-logo {
@@ -2317,18 +2309,14 @@
         padding-top: 130px;
       }
 
-      .dial {
-        padding: 38px 6% 0;
-      }
-
       .dial-banner {
         grid-template-columns: 1fr;
-        gap: 26px;
-        padding: 34px 26px;
+        gap: 28px;
+        padding: 52px 6%;
       }
 
       .dial-logo {
-        width: 190px;
+        width: 220px;
       }
 
       .dial-boton {
