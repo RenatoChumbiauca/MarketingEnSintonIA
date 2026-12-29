@@ -520,101 +520,65 @@
     }
 
     .dial {
-      background: #0b2540;
-      padding: 85px 7%;
+      background: #f4f8fa;
+      padding: 60px 7% 0;
     }
 
-    .dial-inner {
+    .dial-banner {
       max-width: 1300px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 75px;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
+      gap: 52px;
+      padding: 50px 56px;
+      border-radius: 18px;
+      color: #ffffff;
+      text-decoration: none;
+      background:
+        linear-gradient(
+          90deg,
+          #06162b 0%,
+          rgba(6, 22, 43, 0.94) 45%,
+          rgba(6, 22, 43, 0.35) 100%
+        ),
+        url('hero-sintonia.png') right center / cover no-repeat,
+        #06162b;
     }
 
     .dial-logo {
       display: block;
-      width: 210px;
+      width: 220px;
       height: auto;
-      margin-bottom: 30px;
     }
 
     .dial h2 {
-      max-width: 520px;
-      font-size: clamp(32px, 3.2vw, 46px);
-      line-height: 1.12;
-      margin-bottom: 20px;
+      font-size: clamp(28px, 2.6vw, 38px);
+      line-height: 1.18;
+      margin-bottom: 12px;
     }
 
     .dial-texto p {
-      max-width: 520px;
       color: #d9eef2;
-      font-size: 17px;
-      line-height: 1.7;
-      margin-bottom: 26px;
-    }
-
-    .dial-temas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 26px;
-      margin-bottom: 32px;
-    }
-
-    .dial-temas a {
-      padding: 6px 0;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: underline;
-      text-decoration-color: #ff7b72;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 7px;
-    }
-
-    .dial-temas a:hover {
-      color: #56d7d5;
-    }
-
-    .dial-recientes h3 {
-      color: #56d7d5;
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .dial-recientes ul {
-      list-style: none;
-    }
-
-    .dial-recientes li + li {
-      border-top: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .dial-recientes a {
-      display: block;
-      padding: 22px 0;
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .dial-recientes strong {
-      display: block;
-      font-size: 20px;
-      line-height: 1.35;
-      margin-bottom: 7px;
-      transition: color 0.25s ease;
-    }
-
-    .dial-recientes a:hover strong {
-      color: #56d7d5;
-    }
-
-    .dial-recientes span {
-      display: block;
-      color: #b4c9d3;
-      font-size: 14px;
+      font-size: 18px;
       line-height: 1.55;
+    }
+
+    .dial-boton {
+      display: inline-block;
+      padding: 19px 34px;
+      border-radius: 6px;
+      background: #ff7b72;
+      color: #06162b;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      white-space: nowrap;
+      transition: background 0.25s ease;
+    }
+
+    .dial-banner:hover .dial-boton {
+      background: #ffffff;
     }
 
     .dial a:focus-visible,
@@ -2284,8 +2248,13 @@
         padding-right: 5%;
       }
 
-      .dial-inner {
-        gap: 50px;
+      .dial-banner {
+        gap: 34px;
+        padding: 42px 38px;
+      }
+
+      .dial-logo {
+        width: 170px;
       }
 
     }
@@ -2349,16 +2318,21 @@
       }
 
       .dial {
-        padding: 65px 6%;
+        padding: 38px 6% 0;
       }
 
-      .dial-inner {
+      .dial-banner {
         grid-template-columns: 1fr;
-        gap: 45px;
+        gap: 26px;
+        padding: 34px 26px;
       }
 
       .dial-logo {
-        width: 180px;
+        width: 190px;
+      }
+
+      .dial-boton {
+        display: block;
       }
 
     }
@@ -2519,55 +2493,37 @@
 
   <section class="dial" id="cursos">
 
-    <div class="dial-inner">
+    <a
+      href="https://cursos.marketingensintonia.com/"
+      class="dial-banner"
+      data-dial="banner"
+    >
+
+      <img
+        src="logo-dial.png"
+        alt="Dial de Cursos"
+        class="dial-logo"
+        width="480"
+        height="187"
+      >
 
       <div class="dial-texto">
 
-        <img
-          src="logo-dial.png"
-          alt="Dial de Cursos"
-          class="dial-logo"
-          width="480"
-          height="187"
-        >
-
         <h2>
-          Cursos sin costo, elegidos con criterio.
+          Sintoniza lo que quieres aprender
         </h2>
 
         <p>
-          Reviso cada semana la oferta de universidades
-          y plataformas de todo el mundo, y publico
-          lo que vale tu tiempo.
+          Cursos de marketing, IA y sostenibilidad, sin costo.
         </p>
 
-        <div class="dial-temas">
-          <a href="https://cursos.marketingensintonia.com/?tema=marketing" data-dial="tema_marketing">Marketing</a>
-          <a href="https://cursos.marketingensintonia.com/?tema=ia" data-dial="tema_ia">Inteligencia artificial</a>
-          <a href="https://cursos.marketingensintonia.com/?tema=sostenibilidad" data-dial="tema_sostenibilidad">Sostenibilidad</a>
-        </div>
-
-        <a
-          href="https://cursos.marketingensintonia.com/"
-          class="boton boton-principal"
-          data-dial="seccion"
-        >
-          Ver todos los cursos
-        </a>
-
       </div>
 
-      <div class="dial-recientes" id="dial-recientes" hidden>
+      <span class="dial-boton">
+        Explorar cursos
+      </span>
 
-        <h3>
-          Cursos destacados
-        </h3>
-
-        <ul id="dial-lista"></ul>
-
-      </div>
-
-    </div>
+    </a>
 
   </section>
 
@@ -3773,74 +3729,6 @@
         medirDial(enlace.dataset.dial);
       });
     });
-
-
-    /* Muestra un curso destacado del Dial por tema: en español,
-       de nivel accesible y el más reciente.
-       Si el catálogo no responde, la lista queda oculta. */
-
-    const DIAL = 'https://cursos.marketingensintonia.com/';
-
-    async function mostrarRecientes() {
-
-      const respuesta = await fetch(DIAL + 'data/cursos.json');
-
-      if (!respuesta.ok) return;
-
-      const cursos = (await respuesta.json()).cursos;
-
-      const accesible = curso =>
-        (/^español/i.test(curso.idioma || '') ? 2 : 0) +
-        (/inicial|principiante|todos/i.test(curso.nivel || '') ? 1 : 0);
-
-      const lista = document.getElementById('dial-lista');
-
-      [
-        'Marketing digital',
-        'Inteligencia Artificial',
-        'Sostenibilidad'
-      ].forEach(tema => {
-
-        const curso = cursos
-          .filter(c => c.tema === tema && c.titulo && !c.es_prueba)
-          .sort((a, b) =>
-            accesible(b) - accesible(a) ||
-            String(b.fecha_incorporacion)
-              .localeCompare(String(a.fecha_incorporacion))
-          )[0];
-
-        if (!curso) return;
-
-        const elemento = document.createElement('li');
-        const enlace = document.createElement('a');
-        const titulo = document.createElement('strong');
-        const datos = document.createElement('span');
-
-        enlace.href =
-          DIAL + '?buscar=' + encodeURIComponent(curso.titulo);
-
-        titulo.textContent = curso.titulo;
-
-        datos.textContent = [
-          curso.proveedor,
-          curso.duracion,
-          curso.gratuidad
-        ].filter(Boolean).join(' · ');
-
-        enlace.append(titulo, datos);
-        enlace.addEventListener('click', () => medirDial('curso_reciente'));
-
-        elemento.append(enlace);
-        lista.append(elemento);
-
-      });
-
-      document.getElementById('dial-recientes').hidden =
-        lista.children.length === 0;
-
-    }
-
-    mostrarRecientes().catch(() => {});
 
   </script>
 
