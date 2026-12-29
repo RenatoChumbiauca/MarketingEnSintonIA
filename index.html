@@ -553,7 +553,7 @@
       width: 4px;
       height: 84px;
       border-radius: 4px 4px 0 0;
-      background: #ff7b72;
+      background: #e8483a;
     }
 
     .dial-aguja::before {
@@ -564,7 +564,7 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #ff7b72;
+      background: #e8483a;
     }
 
     .dial-aguja.sintonizar {
@@ -601,9 +601,11 @@
     }
 
     .dial-banner p {
-      grid-column: 1 / 3;
+      grid-column: 2;
+      margin-top: -10px;
       color: #d9eef2;
-      font-size: 22px;
+      font-size: calc(var(--logo) * 0.0605);
+      white-space: nowrap;
       line-height: 1.45;
     }
 
@@ -616,11 +618,11 @@
       min-width: 260px;
       height: calc(var(--logo) * 0.325);
       margin-top: calc(var(--logo) * 0.036);
-      padding: 0 32px;
+      padding: 0 20px;
       border-radius: 8px;
-      background: #ff7b72;
-      color: #06162b;
-      font-size: 24px;
+      background: #e8483a;
+      color: #ffffff;
+      font-size: 28px;
       line-height: 1.2;
       font-weight: 700;
       white-space: nowrap;
@@ -628,7 +630,7 @@
     }
 
     .dial-banner:hover .dial-boton {
-      background: #ffffff;
+      background: #c93426;
     }
 
     .dial a:focus-visible,
@@ -2398,7 +2400,10 @@
 
       .dial-banner p {
         grid-column: 1;
+        margin-top: 0;
         font-size: 19px;
+        white-space: normal;
+        text-wrap: balance;
       }
 
       .dial-boton {
